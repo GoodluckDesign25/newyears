@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎆 跨年抽签 · 五城之旅</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(145deg, #0b1a2e 0%, #1d2f4a 100%);
+            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+            padding: 16px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 42px;
+            padding: 40px 28px;
+            max-width: 560px;
+            width: 100%;
+            box-shadow: 0 30px 40px -15px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 215, 0, 0.1);
+            transition: box-shadow 0.3s;
+        }
+        .card:hover {
+            box-shadow: 0 35px 50px -18px #000, 0 0 0 1px rgba(255, 215, 0, 0.25);
+        }
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-align: center;
+            color: #f8e3b0;
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        h1 span {
+            font-size: 2.3rem;
+            filter: drop-shadow(0 0 6px gold);
+        }
+        .subhead {
+            text-align: center;
+            color: #b9c8e0;
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: 32px;
+            font-size: 1rem;
+            border-bottom: 1px dashed rgba(255, 215, 0, 0.3);
+            padding-bottom: 16px;
+        }
+        .city-pool {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px 16px;
+            margin-bottom: 36px;
+        }
+        .city-tag {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1.5px solid rgba(255, 215, 0, 0.5);
+            color: #f0e6d2;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: all 0.2s;
+            text-shadow: 0 1px 2px black;
+        }
+        .city-tag:hover {
+            background: rgba(255, 215, 0, 0.15);
+            border-color: gold;
+            transform: scale(1.02);
+        }
+        .result-area {
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 32px;
+            padding: 28px 20px;
+            margin-bottom: 32px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.6), 0 8px 18px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            transition: background 0.2s;
+        }
+        .result-label {
+            color: #a7b9d0;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+        .result-city {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #ffd966;
+            text-shadow: 0 0 15px #ffb347, 0 0 30px #ff8c00;
+            line-height: 1.2;
+            word-break: break-word;
+            min-height: 5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+        }
+        .result-city small {
+            font-size: 1.5rem;
+            opacity: 0.8;
+            font-weight: 300;
+        }
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+        }
+        .btn {
+            background: linear-gradient(145deg, #243b55, #162b3e);
+            border: none;
+            border-radius: 60px;
+            padding: 16px 36px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            color: #f7e9c3;
+            cursor: pointer;
+            box-shadow: 0 12px 0 #0b141f, 0 8px 20px rgba(0, 0, 0, 0.6);
+            transition: all 0.1s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            flex: 1 0 180px;
+            text-shadow: 0 2px 4px black;
+        }
+        .btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 6px 0 #0b141f, 0 8px 18px rgba(0, 0, 0, 0.7);
+        }
+        .btn:disabled {
+            opacity: 0.55;
+            transform: translateY(4px);
+            box-shadow: 0 8px 0 #0b141f, 0 6px 14px rgba(0, 0, 0, 0.6);
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        .btn-primary {
+            background: linear-gradient(145deg, #c79b3e, #a67c2a);
+            color: #1a1f2a;
+            border: 1px solid #ffdb7c;
+            box-shadow: 0 12px 0 #6b4e1c, 0 8px 22px #00000080;
+            text-shadow: 0 1px 2px rgba(255, 255, 200, 0.7);
+            font-weight: 700;
+        }
+        .btn-primary:active {
+            box-shadow: 0 6px 0 #6b4e1c, 0 8px 18px #000000aa;
+        }
+        .reset-btn {
+            background: transparent;
+            box-shadow: 0 8px 0 #0e1a26, 0 4px 14px rgba(0, 0, 0, 0.5);
+            border: 1px solid #4b6584;
+            padding: 12px 24px;
+            font-size: 1rem;
+            flex: 0 1 auto;
+        }
+        .reset-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 4px 0 #0e1a26, 0 4px 12px black;
+        }
+        .footer-note {
+            text-align: center;
+            margin-top: 28px;
+            color: #6a7f9e;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>
+            <span>🎲</span> 跨年抽签 <span>🎆</span>
+        </h1>
+        <div class="subhead">五城之旅 · 随机 destiny</div>
+
+        <!-- 城市固定展示区域 (五个城市) -->
+        <div class="city-pool">
+            <div class="city-tag">南京</div>
+            <div class="city-tag">无锡</div>
+            <div class="city-tag">连云港</div>
+            <div class="city-tag">济南</div>
+            <div class="city-tag">青岛</div>
+        </div>
+
+        <!-- 结果显示区 -->
+        <div class="result-area">
+            <div class="result-label">🎉 你的跨年城市 🎉</div>
+            <div class="result-city" id="resultDisplay">
+                <span>❓</span>
+            </div>
+        </div>
+
+        <!-- 操作按钮组 -->
+        <div class="btn-group">
+            <button class="btn btn-primary" id="drawBtn">
+                <span>✨</span> 抽签 <span>✨</span>
+            </button>
+            <button class="btn reset-btn" id="resetBtn">
+                <span>🔄</span> 重置
+            </button>
+        </div>
+        <div class="footer-note">点击抽签，看看跨年去哪儿～</div>
+    </div>
+
+    <script>
+        (function() {
+            // 固定城市列表 (五个)
+            const CITIES = ['南京', '无锡', '连云港', '济南', '青岛'];
+
+            // 获取 DOM 元素
+            const resultDisplay = document.getElementById('resultDisplay');
+            const drawBtn = document.getElementById('drawBtn');
+            const resetBtn = document.getElementById('resetBtn');
+
+            // 状态变量：是否正在抽签动画中
+            let isRolling = false;
+            // 定时器id，用于抽签动画
+            let rollInterval = null;
+            // 最后一次抽签结果缓存 (用于重置时显示问号，但也保留历史; 重置时强制显示问号)
+            let lastResult = null;
+
+            // 辅助函数：显示指定城市内容 (可带emoji装饰)
+            function displayCity(cityName) {
+                if (!cityName) {
+                    // 空值或null 显示问号占位
+                    resultDisplay.innerHTML = `<span>❓</span>`;
+                    return;
+                }
+                // 给每个城市加一点小表情显得活泼 (但保留原名)
+                let emoji = '';
+                switch (cityName) {
+                    case '南京': emoji = '🏯'; break;
+                    case '无锡': emoji = '🌸'; break;
+                    case '连云港': emoji = '🌊'; break;
+                    case '济南': emoji = '💧'; break;
+                    case '青岛': emoji = '🍺'; break;
+                    default: emoji = '📍';
+                }
+                // 用 <span> 包一下，展示更美观
+                resultDisplay.innerHTML = `<span>${emoji}</span> ${cityName} <span>${emoji}</span>`;
+            }
+
+            // 随机抽一个城市
+            function getRandomCity() {
+                const randomIndex = Math.floor(Math.random() * CITIES.length);
+                return CITIES[randomIndex];
+            }
+
+            // 停止滚动 (清除定时器, 恢复按钮状态)
+            function stopRolling(finalCity = null) {
+                if (rollInterval) {
+                    clearInterval(rollInterval);
+                    rollInterval = null;
+                }
+                isRolling = false;
+                drawBtn.disabled = false;
+                resetBtn.disabled = false; // 重置按钮始终可用，但滚动时重置会打断，但为了体验我们保留重置打断功能
+
+                // 如果传入了最终城市，显示它；否则显示最后抽到的城市/当前显示的？此处取决于调用
+                if (finalCity) {
+                    lastResult = finalCity;
+                    displayCity(finalCity);
+                } else {
+                    // 如果没有传入finalCity，但lastResult存在，则显示lastResult。 
+                    // 但在重置逻辑里会特殊处理。这里一般用于动画结束自然停止，会传入。
+                    // 兜底：如果没传，且lastResult有值则显示，否则显示问号。
+                    if (lastResult) {
+                        displayCity(lastResult);
+                    } else {
+                        displayCity(null);
+                    }
+                }
+            }
+
+            // 开始滚动动画 (抽签过程)
+            function startRolling() {
+                // 防止重复点击
+                if (isRolling) return;
+
+                isRolling = true;
+                // 禁用抽签按钮，防止连点 (重置按钮不禁用，但它的点击会打断滚动)
+                drawBtn.disabled = true;
+                // 重置按钮依然可用（若点击则打断滚动，重置界面）
+
+                // 如果之前有定时器先清除
+                if (rollInterval) {
+                    clearInterval(rollInterval);
+                }
+
+                // 动画时长：约 1.2 秒，随机频率变化，看起来更真实
+                const totalSteps = 14;      // 变化次数
+                let step = 0;
+                // 初始随机显示一个城市，避免从问号开始突兀
+                displayCity(getRandomCity());
+
+                // 创建定时器，每 80ms 切换一次城市
+                rollInterval = setInterval(() => {
+                    // 每次随机显示一个城市 (加速感)
+                    const randomCity = getRandomCity();
+                    displayCity(randomCity);
+                    step++;
+
+                    // 当达到步数后，结束滚动，并且确定最终城市
+                    if (step >= totalSteps) {
+                        // 清除定时器
+                        if (rollInterval) {
+                            clearInterval(rollInterval);
+                            rollInterval = null;
+                        }
+                        // 最终抽签结果 —— 为了公平，再随机一次
+                        const finalCity = getRandomCity();
+                        lastResult = finalCity;
+                        // 停止滚动并显示结果
+                        stopRolling(finalCity);
+                    }
+                }, 80); // 80ms 间隔，约 14*80=1120ms，总时长1秒多，手感舒适
+            }
+
+            // 重置功能：清空结果、停止动画、恢复按钮、显示问号
+            function resetAll() {
+                // 如果正在滚动，先清除定时器
+                if (rollInterval) {
+                    clearInterval(rollInterval);
+                    rollInterval = null;
+                }
+                // 重置状态
+                isRolling = false;
+                // 恢复按钮
+                drawBtn.disabled = false;
+                resetBtn.disabled = false;
+                // 清除最后结果记录
+                lastResult = null;
+                // 显示问号
+                displayCity(null);
+            }
+
+            // 事件绑定
+            // 抽签按钮
+            drawBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                // 如果正在滚动，忽略本次点击 (但按钮已被禁用，基本不会触发)
+                if (isRolling) return;
+                startRolling();
+            });
+
+            // 重置按钮
+            resetBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                // 重置时如果正在滚动，立刻打断并重置
+                resetAll();
+            });
+
+            // 页面初始化：显示问号 (已经显示)
+            // 额外处理：让重置按钮初始状态可用，抽签按钮可用
+
+            // 可选：增加一个键盘支持 (比如按空格抽签？但避免影响输入，不做了)
+            // 为抽签增加一点节日气氛: 每次抽完签后，让结果区域闪烁一下? 不需要复杂，但可以简单添加一个类
+            // 但这里保持简单干净。
+
+            // 完善：如果用户频繁点击重置，不影响。若滚动中点重置会停止并显示❓
+            // 已经实现
+
+            // 注意: 动画过程中如果点了重置，会清除定时器，将isRolling置false，并且显示问号。
+            // 但之前定义的stopRolling无法被调用到（因为定时器已清除），这是OK的，因为重置做了清理。
+
+            // 确保如果滚动中途重置后，再点抽签功能正常
+            // 测试边界：滚动中点击重置-> 清除定时器 isRolling false 按钮启用 显示问号 完美
+
+            // 额外：防止一些旧浏览器不支持 innerHTML ？没问题
+
+            // 增加一点点动画反馈：按抽签时按钮文本变化？已经足够
+
+            // 最终显示为问号，但加了图标
+            displayCity(null);
+        })();
+    </script>
+</body>
+</html>
